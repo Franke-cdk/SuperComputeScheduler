@@ -1,0 +1,14 @@
+# Original waveguide mode example. User supplies MODE license.
+addrect;
+set("name","core");
+set("material","<Object defined dielectric>");
+set("index",3.45);
+set("x span",0.5e-6);
+set("y span",0.22e-6);
+set("z span",1e-6);
+addfde;
+set("solver type","2D Z normal");
+set("x span",2e-6);
+set("y span",2e-6);
+setanalysis("wavelength",1.55e-6);
+setanalysis("number of trial modes",4);

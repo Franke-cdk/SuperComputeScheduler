@@ -1,0 +1,16 @@
+# Original, intentionally tiny vacuum dipole example. User supplies FDTD license.
+addfdtd;
+set("dimension","2D");
+set("x span",2e-6);
+set("y span",2e-6);
+set("mesh accuracy",1);
+set("simulation time",100e-15);
+adddipole;
+set("x",0); set("y",0);
+set("wavelength start",1.50e-6);
+set("wavelength stop",1.60e-6);
+addpower;
+set("name","monitor");
+set("monitor type",6);
+set("y",0.5e-6);
+set("x span",1.5e-6);
