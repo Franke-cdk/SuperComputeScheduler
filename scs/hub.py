@@ -96,6 +96,7 @@ class Home:
         row = tk.Frame(root,bg=BG)
         row.pack(fill="x",padx=24)
         for title,action in (("启动检查",self.checks),
+                             ("已有任务",self.observe),
                              ("互助体验",lambda:self.start("--pool")),
                              ("软件更新",self.updates.show),
                              ("离线图解",lambda:self.show("docs/local-lab.html")),
@@ -105,6 +106,14 @@ class Home:
             ttk.Button(row,text=title,style="Compact.TButton",command=action).pack(side="left",padx=(0,5))
         ttk.Label(row,text="Windows   /   v"+__version__,foreground=SOFT,font=("Segoe UI",10)).pack(side="right")
         ttk.Label(root,textvariable=self.note,foreground=SOFT,font=(FONT,9),wraplength=810).pack(anchor="w",padx=25,pady=(10,15))
+
+    def observe(self):
+        from .observation_ui import show
+        from .common import Problem
+        try:
+            show(self.root)
+        except (Problem, OSError):
+            self.note.set("请选取仓库外、包含有效 sources.json 的上报目录。参见离线图解的「已有任务」。")
 
     def start(self, role):
         try:

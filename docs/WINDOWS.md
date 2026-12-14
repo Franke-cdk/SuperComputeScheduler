@@ -2,8 +2,8 @@
 
 **推荐入口**　Windows 10/11 x64、已登录的桌面和 .NET Framework 4.x。管理员与客户使用同一份安装包。安装版和便携版自带 Python 3.13、Tcl/Tk 和 SQLite。无需安装系统 Python 或下载第三方模块。商业软件与许可需自备。
 
-1. 从可信渠道获取安装 EXE 和对应的 `.sha256` 文件。在下载目录打开 PowerShell，用 `Get-FileHash .\SuperComputeScheduler-0.7.0-win-x64-Setup.exe -Algorithm SHA256` 核对摘要。安装程序尚未代码签名。校验和能发现文件变化，来源仍需独立确认。请遵循单位的软件安装规定。
-2. 双击安装 EXE，完成后选 **打开启动中心**。默认安装到 `%LOCALAPPDATA%/Programs/SuperComputeScheduler`。当前用户可从桌面及开始菜单启动。试用时也可完整解压 `SuperComputeScheduler-0.7.0-win-x64-Portable.zip` 到新目录，双击其中的 `SuperComputeScheduler.exe`。
+1. 从可信渠道获取安装 EXE 和对应的 `.sha256` 文件。在下载目录打开 PowerShell，用 `Get-FileHash .\SuperComputeScheduler-0.8.0-win-x64-Setup.exe -Algorithm SHA256` 核对摘要。安装程序尚未代码签名。校验和能发现文件变化，来源仍需独立确认。请遵循单位的软件安装规定。
+2. 双击安装 EXE，完成后选 **打开启动中心**。默认安装到 `%LOCALAPPDATA%/Programs/SuperComputeScheduler`。当前用户可从桌面及开始菜单启动。试用时也可完整解压 `SuperComputeScheduler-0.8.0-win-x64-Portable.zip` 到新目录，双击其中的 `SuperComputeScheduler.exe`。
 3. 点 **本机双角色示例 → 开始体验**。客户窗口中点 **试用本地模型**，修改并保存模型，点 **检查并提交…**。管理员窗口可看队列和占用。客户窗口点 **结果与报错**。参见[实际界面](local-lab.html#desktop)与[已有项目操作](LINKED-FOLDER.md)。
 4. 要使用管理员提供的服务，在启动中心选 **普通客户端 → 连接服务**。只使用自己的连接文件。要在同一台电脑管理专属服务，选 **管理端和服务 → 打开普通客户端**。两者均与双角色示例隔离。
 

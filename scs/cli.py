@@ -61,6 +61,17 @@ def main():
     pool.add_argument("--state", required=True, type=Path)
     pool.add_argument("--origin", required=True, help="HTTPS origin of the trusted relay")
     commands.add_parser("pool-lab", help="Run the isolated two-device sharing demo")
+    observe = commands.add_parser("observe", help="Read local snapshots from external schedulers")
+    observe.add_argument("--folder", type=Path, required=True)
+    choices = observe.add_mutually_exclusive_group()
+    choices.add_argument("--gui",action="store_true")
+    choices.add_argument("--report",metavar="SLOT")
+    observe.add_argument("--state")
+    observe.add_argument("--feedback",default="other")
+    for field in ("done","total","cycle"):
+        observe.add_argument("--"+field,type=int)
+    for field in ("revision","scope","reason","policy"):
+        observe.add_argument("--"+field)
     commands.add_parser("station", help="Run an isolated loopback service and its administrator console")
     link = commands.add_parser("link", help="Prepare, review, submit or collect a linked local project")
     link.add_argument("action", choices=("init", "estimate", "check", "submit", "run", "collect", "diagnose", "repair"))
@@ -108,6 +119,21 @@ def main():
         if args.command == "doctor":
             from .doctor import run
             raise SystemExit(run(state=args.state, as_json=args.json))
+        elif args.command == "observe":
+            from .observations import ObservationBoard
+            if args.gui:
+                from .observation_ui import main as show_observations
+                from .updates import activity
+                with activity():
+                    show_observations(args.folder)
+            elif args.report is not None:
+                if not args.state:
+                    parser.error("--report requires --state")
+                fields = {k:getattr(args,k) for k in ("done","total","cycle","revision","scope","reason","policy")
+                          if getattr(args,k) is not None}
+                print(json.dumps(ObservationBoard(args.folder).report(args.report,args.state,args.feedback,**fields)))
+            else:
+                print(json.dumps(ObservationBoard(args.folder).snapshot(),sort_keys=True))
         elif args.command == "pool-init":
             from .pool import initialize
             initialize(args.state, args.origin)

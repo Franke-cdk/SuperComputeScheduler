@@ -17,6 +17,7 @@ from .preflight import summarize
 from . import model_files
 from .recovery import Recovery
 from .receipts import ResultIndex
+from .observations import ObservationBoard
 
 
 class ApiError(Problem):

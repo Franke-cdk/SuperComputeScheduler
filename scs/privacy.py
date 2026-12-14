@@ -30,7 +30,7 @@ def scan(root, *, check_identity=True):
                 findings.append({"file": rel, "rule": "link"})
                 continue
             if (path.suffix.lower() in FORBIDDEN or name in {"client.json", "admin.json", "config.json", ".env", "device.json", "desktop.json"}
-                    or name in {"scs-link.json", "scs_adapter.py"}
+                    or name in {"scs-link.json", "scs_adapter.py", "sources.json"}
                     or set(path.relative_to(root).parts[:-1]) & {"links", "SCS-Results", "result-index", "desktop-jobs", "client-state", "pending"}):
                 findings.append({"file": rel, "rule": "private_artifact"})
                 continue

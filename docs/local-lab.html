@@ -130,10 +130,22 @@ footer{margin-top:24px;font-size:14px;color:#53667b}footer p{margin-bottom:8px}
 <body>
 <main>
 <header class="hero">
-<small>SuperComputeScheduler　/　Windows　/　源码 v0.7.1　·　安装版 v0.7.0</small>
+<small>SuperComputeScheduler　/　Windows　/　v0.8.0</small>
 <h1>选一个项目，让服务器跑起来</h1>
 <p>双击 Windows x64 安装包，或将便携版完整解压后打开 <code>SuperComputeScheduler.exe</code>。已内置 Python。<br>第一次在同一台电脑上体验，选「本机双角色示例」。已有连接文件的客户选「普通客户端」。</p>
 </header>
+<section id="observe">
+<h2>已有任务　/　保留原调度，汇总进度</h2>
+<p>启动中心点 <kbd>已有任务</kbd>，选择含 <code>sources.json</code> 的本机收件目录。以下演示使用虚构数据。</p>
+<div class="recover">
+<label for="age-demo">上次上报时间　</label>
+<select id="age-demo"><option value="new">2 分钟前</option><option value="stale">16 分钟前</option><option value="none">从未上报</option></select>
+<b id="age-summary" aria-live="polite"></b>
+<progress id="age-meter" max="30" value="12" style="width:100%;accent-color:#08786a"></progress>
+<p id="age-detail"></p>
+</div>
+<small>暂停要求和实际状态分开显示。上报状态不会改变任何任务或分配算力。<a href="OBSERVE.md">打开接入示例</a></small>
+</section>
 <section id="sharing">
 <div class="title"><h2>两台设备如何互相帮忙</h2><small>离线练习 · 不会更改本机权限</small></div>
 <p>启动中心点 <kbd>互助体验</kbd>。一台电脑上打开 A、B 两个窗口。点下方步骤跟着操作。</p>
@@ -700,6 +712,14 @@ for (const button of choices) button.addEventListener('click', () => {
  };
  el('peer-case').onchange=drawOffer;
  drawOffer();
+ const drawAge=()=>{
+   const sample=el('age-demo').value;
+   el('age-meter').value=sample==='new'?12:0;
+   el('age-summary').textContent=sample==='new'?'运行中　12 / 30 批　40%':sample==='stale'?'已过期　当前状态未确认':'未收到　当前状态未确认';
+   el('age-detail').textContent=sample==='new'?'每 3 秒读取一次状态文件。断线后可按原轮次继续上报。':sample==='stale'?'上次报告完成了 12 批。超过 15 分钟没有新记录，已从运行中计数移除。':'请核对代号及报告目录。没有记录时不会假定任务已完成。';
+ };
+ el('age-demo').onchange=drawAge;
+ drawAge();
 })();
 </script>
 </body></html>

@@ -1,4 +1,6 @@
-# 统一 Python SDK 与 HTTP API v1（源码 v0.7.1）
+# 统一 Python SDK 与 HTTP API v1（v0.8.0）
+
+已有调度程序可以用 `from scs.sdk import ObservationBoard` 接入私有状态目录。`report()` 单向写入限定字段，`snapshot()` 不连接控制器，也不会提交任务。[上报参数、轮次与示例](OBSERVE.md)
 
 ## 自愿贡献与调用设备
 

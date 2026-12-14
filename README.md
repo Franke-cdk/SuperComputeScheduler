@@ -2,13 +2,15 @@
 
 SuperComputeScheduler 是 Windows 优先的计算调度测试版，支持专属服务与独立的双向互助实验。输入、模型版本和结果持久保存在本地磁盘，服务器提供任务私有暂存。人和 agent 共用 API。项目源码采用 MIT 许可，商业软件、许可和客户模型由用户自备。
 
-**源码 v0.7.1**　在互助清单看对方可用余量和贡献上限。链接项目提交前、队列中都能查看等待原因。[排队判断练习](docs/local-lab.html#peer-wait) · [查看示例](docs/SHARING.md#互助任务为什么要等)。在源码目录运行 `python -B -m scs pool-lab` 试用。Windows 安装版与便携版保持 v0.7.0。
+**v0.8.0 · 已有任务**　已有程序可通过 [Python SDK 或命令行](docs/OBSERVE.md) 上报批次进度、状态、反馈和版本。启动中心点 **已有任务**，选择本机私有收件目录。原调度继续管理执行和恢复。[离线图解](docs/local-lab.html#observe)
+
+**互助任务**　在互助清单看对方可用余量和贡献上限。链接项目提交前、队列中都能查看等待原因。[排队判断练习](docs/local-lab.html#peer-wait) · [查看示例](docs/SHARING.md#互助任务为什么要等)。在源码目录运行 `python -B -m scs pool-lab` 试用。
 
 **两个新入口**　点 **互助体验** 用 A、B 两个窗口练习授权和内置模型试算。点 **软件更新** 导入团队共用的公开 GitHub Releases 更新源，选择订阅后可自动下载，确认后安装。[分步图解](docs/local-lab.html#sharing) · [互助与权限](docs/SHARING.md) · [签名更新](docs/UPDATES.md)。默认不共享、不连接更新源。SSH 只记录意向，任务暂存不开放通用网盘。当前无托管公网协调服务、正式签名或预设发布仓库。
 
 **链接文件夹**　在 **项目设置 → 暂存估算** 填写预计结果总量，查看工作副本、回传文件和日志的空间建议。[暂存练习](docs/local-lab.html#scratch-plan) · [回传进度与断点说明](docs/local-lab.html#transfer)。在源码目录可用 `python -m scs home` 体验。
 
-**Windows 10/11 x64**　核对 SHA-256 后双击 `SuperComputeScheduler-0.7.0-win-x64-Setup.exe`。也可以完整解压便携 ZIP，双击 `SuperComputeScheduler.exe`。两种发行包均内含运行环境，可离线使用。安装程序尚未代码签名。[安装和卸载](docs/WINDOWS.md) · [新版界面图解](docs/local-lab.html#desktop) · [SDK / 命令行](docs/API.md)
+**Windows 10/11 x64**　核对 SHA-256 后双击 `SuperComputeScheduler-0.8.0-win-x64-Setup.exe`。也可以完整解压便携 ZIP，双击 `SuperComputeScheduler.exe`。两种发行包均内含运行环境，可离线使用。安装程序尚未代码签名。[安装和卸载](docs/WINDOWS.md) · [新版界面图解](docs/local-lab.html#desktop) · [SDK / 命令行](docs/API.md)
 
 **首次体验**　在启动中心选 **本机双角色示例 → 开始体验**。点 **链接文件夹 → 试用本地模型**，改参数并保存，再点 **检查并提交…**。已有连接文件选 **普通客户端**。自有 Python 项目需要在隔离的可信环境启用专属服务。详见[首个项目](docs/LINKED-FOLDER.md)。
 

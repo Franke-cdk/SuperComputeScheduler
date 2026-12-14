@@ -17,6 +17,7 @@ REQUIRED = (
     "window_stream", "winjob", "worker", "distribution", "host", "privacy",
     "solver_bridge", "vendor_gui_bridge", "interactive_demo", "surface", "hub",
     "pool", "poisson", "contributor", "sharing_ui", "updates", "update_ui",
+    "observations", "observation_ui",
 )
 TITLES = {
     "python": "Python 环境", "files": "程序文件", "tk": "桌面组件", "sqlite": "数据库组件",

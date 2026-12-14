@@ -21,6 +21,9 @@ result-index/
 client-state/
 desktop-jobs/
 pending/
+sources.json
+.observe-write/
+observations/
 *.sqlite*
 *.db
 *.log
